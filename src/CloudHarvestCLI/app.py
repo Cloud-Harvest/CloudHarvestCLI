@@ -2,16 +2,11 @@ from cmd2 import Cmd, DEFAULT_SHORTCUTS
 from cmd2.plugin import PrecommandData, PostcommandData
 from logging import getLogger
 
-from CloudHarvestCorePluginManager import register_all
-from CloudHarvestCorePluginManager.plugins import generate_plugins_file, install_plugins
+from CloudHarvestCorePluginManager.plugins import REGISTRY, generate_plugins_file, install_plugins, load_plugins, register_templates
 from CloudHarvestCLI.banner import get_banner
 from CloudHarvestCLI.configuration import HarvestConfiguration
 from CloudHarvestCLI.text import console
 from CloudHarvestCLI.text.styling import colorize, TextColors
-
-# Activate any objects which are registered with the PluginManager Registry or cmd2.Cmd on definition. This is necessary
-# to populate the commands available to a user.
-from CloudHarvestCLI.__register__ import *
 
 logger = getLogger('harvest')
 
@@ -48,7 +43,8 @@ class Harvest(Cmd):
             install_plugins(quiet=True)
 
         # Load installed plugins
-        register_all()
+        load_plugins()
+        register_templates()
 
         # _banners display loading banners
         self._banner = get_banner(banner_configuration=HarvestConfiguration.banners or {})

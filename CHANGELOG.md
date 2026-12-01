@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 0.5.0
+- Updated to conform with CloudHarvestCoreTasks 0.10.1
+- Updated to conform with CloudHarvestCorePluginManager 0.6.0
+- Replaced flit with hatchling for building and packaging
+- Moved source code under `src` directory.
+- Updated Dockerfile to use `python:3.15-trixie` as the base image.
+
 ## 0.4.0
 - Updated to conform with CloudHarvestCoreTasks 0.9.0
 - Refactored the API request handling to improve reliability and performance
