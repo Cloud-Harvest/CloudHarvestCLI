@@ -56,8 +56,9 @@ def install_plugins(quiet: bool = False):
     else:
         logger.error('Error installing plugins')
 
-    from CloudHarvestCorePluginManager import register_all
-    register_all()
+    from CloudHarvestCorePluginManager.plugins import load_plugins, register_templates
+    load_plugins()
+    register_templates()
 
 def read_plugins_file():
     """

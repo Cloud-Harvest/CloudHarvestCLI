@@ -46,9 +46,9 @@ class HarvestConfiguration:
         # get the YAML files in CloudHarvestCLI/config/
         from os import listdir
         from yaml import load, FullLoader
-        for file in listdir('./CloudHarvestCLI/config/'):
+        for file in listdir('./src/CloudHarvestCLI/config/'):
             if file.endswith('.yaml'):
-                with open(join('./CloudHarvestCLI/config/', file), 'r') as stream:
+                with open(join('./src/CloudHarvestCLI/config/', file), 'r') as stream:
                     config = load(stream, Loader=FullLoader)
                     setattr(HarvestConfiguration, file.split('.')[0], config)
 
